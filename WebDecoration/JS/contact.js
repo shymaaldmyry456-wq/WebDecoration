@@ -4,19 +4,40 @@ function toggleMenu() {
     navLinks.classList.toggle("show"); 
     header.classList.toggle("show"); 
 }
+
 const form = document.querySelector("form");
-      form.addEventListener("submit", function(e) {
-        e.preventDefault(); 
-        const button = form.querySelector("button");
-        button.innerText = "Sending...";
-        button.disabled = true; 
-        setTimeout(() => {
-          alert("✅ Message Sent Successfully!");
-          button.innerText = "Send Message";
-          button.disabled = false;
-          form.reset();
-        }, 2000); 
-      });
+
+form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const name = form.querySelector('input[name="Name"]').value.trim();
+    const email = form.querySelector('input[name="email"]').value.trim();
+    const message = form.querySelector('textarea[name="message"]').value.trim();
+
+    if (!name || !email || !message) {
+        alert("Please fill in all fields.");
+        return;
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email)) {
+        alert("Please enter a valid email address.");
+        return;
+    }
+
+    const button = form.querySelector("button");
+    button.innerText = "Sending...";
+    button.disabled = true;
+
+    setTimeout(() => {
+        alert("Message submitted successfully!");
+        button.innerText = "Send Message";
+        button.disabled = false;
+        form.reset();
+    }, 1000);
+});
+
 
     var map = L.map('map').setView([38.1902, -95.7122], 5);
 
